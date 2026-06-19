@@ -1,0 +1,50 @@
+<!-- Admin Dashboard -->
+<div class="min-h-screen bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
+            <button onclick="handleLogout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">Sign Out</button>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-600 text-sm font-semibold mb-2">Total Providers</div>
+                <div class="text-3xl font-bold text-gray-900" id="totalProviders">0</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-600 text-sm font-semibold mb-2">Total Customers</div>
+                <div class="text-3xl font-bold text-blue-600" id="totalCustomers">0</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-600 text-sm font-semibold mb-2">Pending Approvals</div>
+                <div class="text-3xl font-bold text-orange-600" id="pendingApprovals">0</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-600 text-sm font-semibold mb-2">Active Jobs</div>
+                <div class="text-3xl font-bold text-green-600" id="activeJobs">0</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex gap-4 mb-6 border-b border-gray-200">
+            <button onclick="showAdminTab('providers')" class="px-4 py-2 border-b-2 border-blue-600 text-blue-600 font-semibold">Provider Management</button>
+            <button onclick="showAdminTab('reviews')" class="px-4 py-2 border-b-2 border-transparent text-gray-600 font-semibold hover:text-gray-900">Moderate Reviews</button>
+            <button onclick="showAdminTab('jobs')" class="px-4 py-2 border-b-2 border-transparent text-gray-600 font-semibold hover:text-gray-900">Jobs</button>
+        </div>
+
+        <!-- Provider Management -->
+        <div id="providersTab" class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-bold text-gray-900 mb-4">Pending Provider Approvals</h2>
+            <div id="pendingProviders" class="space-y-4">
+                <p class="text-gray-500">Loading providers...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function showAdminTab(tab) {
+    // Implementation for tab switching
+}
+</script>

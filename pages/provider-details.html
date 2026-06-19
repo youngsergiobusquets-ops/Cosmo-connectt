@@ -1,0 +1,91 @@
+<!-- Provider Details View -->
+<div class="min-h-screen bg-gray-50">
+    <button onclick="history.back()" class="fixed top-4 left-4 bg-white text-gray-900 p-2 rounded-full shadow-lg z-40 hover:bg-gray-100">
+        <i data-lucide="arrow-left" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Cover Image -->
+    <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 relative"></div>
+
+    <div class="max-w-4xl mx-auto px-4 relative z-10 -mt-24 mb-8">
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <!-- Header with Logo -->
+            <div class="flex items-end gap-6 mb-8">
+                <div class="w-32 h-32 bg-blue-100 rounded-lg flex items-center justify-center text-5xl font-bold text-blue-600 border-4 border-white shadow">
+                    <span id="providerInitial">C</span>
+                </div>
+                <div class="flex-1">
+                    <h1 class="text-3xl font-bold text-gray-900" id="providerName">Provider Name</h1>
+                    <p class="text-gray-600 mb-3" id="providerCategory">Category</p>
+                    <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-1">
+                            ${[...Array(5)].map((_, i) => `<i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>`).join('')}
+                            <span class="ml-2 text-sm text-gray-600" id="providerRating">(0 reviews)</span>
+                        </div>
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">Verified</span>
+                    </div>
+                </div>
+                <button onclick="toggleFavorite()" class="p-4 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition" id="favBtn">
+                    <i data-lucide="heart" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Contact Buttons -->
+            <div class="grid grid-cols-3 gap-4 mb-8 pb-8 border-b border-gray-200">
+                <a href="" id="whatsappBtn" target="_blank" class="bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition flex items-center justify-center gap-2 font-semibold">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    WhatsApp
+                </a>
+                <a href="" id="emailBtn" class="bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2 font-semibold">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                    Email
+                </a>
+                <a href="" id="callBtn" class="bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition flex items-center justify-center gap-2 font-semibold">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    Call
+                </a>
+            </div>
+
+            <!-- About -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">About</h2>
+                <p class="text-gray-600 leading-relaxed" id="providerAbout">Provider description goes here</p>
+            </div>
+
+            <!-- Services -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Services</h2>
+                <div id="servicesList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-gray-50 p-4 rounded-lg">Loading services...</div>
+                </div>
+            </div>
+
+            <!-- Portfolio -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Portfolio</h2>
+                <div id="portfolioGallery" class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <p class="col-span-full text-gray-500 text-center py-8">No portfolio images yet</p>
+                </div>
+            </div>
+
+            <!-- Reviews -->
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Customer Reviews</h2>
+                <div id="reviewsList" class="space-y-4">
+                    <p class="text-gray-500 text-center py-8">No reviews yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleFavorite() {
+    const btn = document.getElementById('favBtn');
+    btn.classList.toggle('bg-red-100');
+    btn.classList.toggle('bg-red-600');
+    btn.classList.toggle('text-red-600');
+    btn.classList.toggle('text-white');
+    showToast('Added to favorites!', 'success');
+}
+</script>

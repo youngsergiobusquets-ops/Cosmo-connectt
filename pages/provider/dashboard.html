@@ -1,0 +1,58 @@
+<!-- Provider Dashboard -->
+<div class="min-h-screen bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Provider Dashboard</h1>
+            <button onclick="handleLogout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">Sign Out</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-600 text-sm font-semibold mb-2">Total Enquiries</div>
+                <div class="text-3xl font-bold text-gray-900" id="totalEnquiries">0</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-600 text-sm font-semibold mb-2">This Month</div>
+                <div class="text-3xl font-bold text-blue-600" id="monthlyEnquiries">0</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-600 text-sm font-semibold mb-2">Conversion Rate</div>
+                <div class="text-3xl font-bold text-green-600">0%</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-600 text-sm font-semibold mb-2">Profile Rating</div>
+                <div class="text-3xl font-bold text-yellow-600" id="profileRating">0.0</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-xl font-bold text-gray-900 mb-4">Recent Enquiries</h2>
+                    <div id="enquiriesList" class="space-y-4">
+                        <p class="text-gray-500">No enquiries yet</p>
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-xl font-bold text-gray-900 mb-4">Quick Actions</h2>
+                    <div class="space-y-3">
+                        <button onclick="Router.navigate('/provider/profile')" class="w-full bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                            <i data-lucide="edit" class="w-4 h-4"></i>
+                            Edit Profile
+                        </button>
+                        <button onclick="Router.navigate('/provider/services')" class="w-full bg-green-600 text-white px-4 py-3 rounded-lg hover:bg-green-700 transition flex items-center justify-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Add Service
+                        </button>
+                        <button onclick="Router.navigate('/provider/portfolio')" class="w-full bg-purple-600 text-white px-4 py-3 rounded-lg hover:bg-purple-700 transition flex items-center justify-center gap-2">
+                            <i data-lucide="image" class="w-4 h-4"></i>
+                            Upload Portfolio
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

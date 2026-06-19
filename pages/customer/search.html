@@ -1,0 +1,86 @@
+<!-- Customer Search & Browse -->
+<div class="min-h-screen bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-8">Find Service Providers</h1>
+
+        <!-- Search & Filters -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <input type="text" id="searchQuery" placeholder="Search providers..." class="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <select id="categoryFilter" class="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">All Categories</option>
+                ${APP_CONFIG.categories.map(cat => `<option value="${cat}">${cat}</option>`).join('')}
+            </select>
+            <select id="suburbFilter" class="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">All Suburbs</option>
+                ${APP_CONFIG.suburbs.map(s => `<option value="${s}">${s}</option>`).join('')}
+            </select>
+            <button onclick="performSearch()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                <i data-lucide="search" class="w-4 h-4"></i>
+                Search
+            </button>
+        </div>
+
+        <!-- Results Grid -->
+        <div id="searchResults" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <p class="col-span-full text-center text-gray-500">Search for providers to see results</p>
+        </div>
+    </div>
+</div>
+
+<script>
+async function performSearch() {
+    const query = document.getElementById('searchQuery').value;
+    const category = document.getElementById('categoryFilter').value;
+    const suburb = document.getElementById('suburbFilter').value;
+
+    const filters = {};
+    if (category) filters.category = category;
+    if (suburb) filters.suburb = suburb;
+    if (query) filters.search = query;
+
+    try {
+        const providers = await DB.searchProviders(filters);
+        displayResults(providers);
+    } catch (error) {
+        showToast('Error searching providers', 'error');
+    }
+}
+
+function displayResults(providers) {
+    const container = document.getElementById('searchResults');
+    if (providers.length === 0) {
+        container.innerHTML = '<p class="col-span-full text-center text-gray-500">No providers found</p>';
+        return;
+    }
+
+    container.innerHTML = providers.map(provider => `
+        <div class="bg-white rounded-lg shadow hover:shadow-lg transition overflow-hidden">
+            <div class="h-32 bg-gradient-to-br from-blue-400 to-blue-600"></div>
+            <div class="p-6 relative" style="margin-top: -50px;">
+                <div class="mb-4 relative z-10">
+                    <div class="w-16 h-16 rounded-full bg-white border-4 border-blue-600 flex items-center justify-center text-2xl font-bold text-blue-600">
+                        ${provider.business_name.charAt(0)}
+                    </div>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">${provider.business_name}</h3>
+                <p class="text-sm text-gray-500">${provider.category}</p>
+                <div class="flex items-center gap-1 mt-2">
+                    ${[...Array(5)].map((_, i) => `
+                        <i data-lucide="star" class="w-4 h-4 ${i < Math.round(provider.rating) ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}"></i>
+                    `).join('')}
+                    <span class="text-xs text-gray-600 ml-2">(${provider.reviews_count})</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-2">${provider.suburb}</p>
+                <p class="text-sm text-gray-600 mt-3 line-clamp-2">${provider.description}</p>
+                <div class="flex gap-2 mt-4">
+                    <a href="https://wa.me/${provider.phone}" target="_blank" class="flex-1 bg-green-600 text-white py-2 rounded text-sm font-semibold hover:bg-green-700 transition flex items-center justify-center gap-1">
+                        <i data-lucide="message-square" class="w-4 h-4"></i> WhatsApp
+                    </a>
+                    <button onclick="viewProfile('${provider.id}')" class="flex-1 bg-blue-100 text-blue-600 py-2 rounded text-sm font-semibold hover:bg-blue-200 transition">View Profile</button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+    initIcons();
+}
+</script>
