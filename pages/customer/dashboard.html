@@ -1,0 +1,59 @@
+<!-- Customer Dashboard -->
+<div class="min-h-screen bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">My Dashboard</h1>
+            <button onclick="handleLogout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">Sign Out</button>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-600 text-sm font-semibold mb-2">Favourite Providers</div>
+                <div class="text-3xl font-bold text-gray-900" id="favCount">0</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-600 text-sm font-semibold mb-2">Active Jobs</div>
+                <div class="text-3xl font-bold text-blue-600" id="activeJobsCount">0</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-600 text-sm font-semibold mb-2">Quotes Received</div>
+                <div class="text-3xl font-bold text-green-600" id="quotesCount">0</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-600 text-sm font-semibold mb-2">Reviews Left</div>
+                <div class="text-3xl font-bold text-purple-600" id="reviewsCount">0</div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Recent Activity -->
+            <div class="lg:col-span-2 bg-white rounded-lg shadow p-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-4">Recent Activity</h2>
+                <div id="activityList" class="space-y-4">
+                    <p class="text-gray-500">No recent activity</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-white rounded-lg shadow p-6 h-fit">
+                <h2 class="text-xl font-bold text-gray-900 mb-4">Quick Actions</h2>
+                <div class="space-y-3">
+                    <button onclick="Router.navigate('/customer/search')" class="w-full bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 transition font-semibold flex items-center justify-center gap-2">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                        Find Providers
+                    </button>
+                    <button onclick="Router.navigate('/customer/jobs')" class="w-full bg-green-600 text-white px-4 py-3 rounded-lg hover:bg-green-700 transition font-semibold flex items-center justify-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        Post Job
+                    </button>
+                    <button onclick="Router.navigate('/customer/favorites')" class="w-full bg-purple-600 text-white px-4 py-3 rounded-lg hover:bg-purple-700 transition font-semibold flex items-center justify-center gap-2">
+                        <i data-lucide="heart" class="w-4 h-4"></i>
+                        Saved Providers
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

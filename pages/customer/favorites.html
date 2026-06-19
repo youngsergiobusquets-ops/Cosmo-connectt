@@ -1,0 +1,29 @@
+<!-- Customer Favorites -->
+<div class="min-h-screen bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Saved Providers</h1>
+            <button onclick="Router.navigate('/customer/dashboard')" class="text-gray-600 hover:text-gray-900">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Favorites Grid -->
+        <div id="favoritesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="col-span-full text-center py-12">
+                <i data-lucide="heart" class="w-12 h-12 text-gray-300 mx-auto mb-4"></i>
+                <p class="text-gray-500 text-lg">You haven't saved any providers yet</p>
+                <button onclick="Router.navigate('/customer/search')" class="mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">Find Providers</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+async function loadFavorites() {
+    // Load favorites from database
+    // This is a placeholder implementation
+}
+
+window.addEventListener('load', loadFavorites);
+</script>

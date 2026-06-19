@@ -1,0 +1,98 @@
+<!-- Admin Moderation Panel -->
+<div class="min-h-screen bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Moderation & Management</h1>
+            <button onclick="handleLogout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">Sign Out</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex gap-4 mb-6 border-b border-gray-200 overflow-x-auto">
+            <button onclick="switchAdminTab('providers')" class="px-4 py-2 border-b-2 border-blue-600 text-blue-600 font-semibold whitespace-nowrap">Provider Approvals</button>
+            <button onclick="switchAdminTab('reviews')" class="px-4 py-2 border-b-2 border-transparent text-gray-600 font-semibold whitespace-nowrap hover:text-gray-900">Moderate Reviews</button>
+            <button onclick="switchAdminTab('jobs')" class="px-4 py-2 border-b-2 border-transparent text-gray-600 font-semibold whitespace-nowrap hover:text-gray-900">Moderate Jobs</button>
+            <button onclick="switchAdminTab('users')" class="px-4 py-2 border-b-2 border-transparent text-gray-600 font-semibold whitespace-nowrap hover:text-gray-900">User Management</button>
+            <button onclick="switchAdminTab('analytics')" class="px-4 py-2 border-b-2 border-transparent text-gray-600 font-semibold whitespace-nowrap hover:text-gray-900">Analytics</button>
+        </div>
+
+        <!-- Providers Tab -->
+        <div id="providersTab" class="bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Pending Provider Approvals</h2>
+            <div id="pendingProvidersList" class="space-y-4">
+                <p class="text-gray-500 text-center py-8">Loading pending providers...</p>
+            </div>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div id="reviewsTab" class="hidden bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Review Moderation</h2>
+            <div id="reviewsModList" class="space-y-4">
+                <p class="text-gray-500 text-center py-8">No reviews to moderate</p>
+            </div>
+        </div>
+
+        <!-- Jobs Tab -->
+        <div id="jobsTab" class="hidden bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Job Moderation</h2>
+            <div id="jobsModList" class="space-y-4">
+                <p class="text-gray-500 text-center py-8">No jobs to moderate</p>
+            </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="usersTab" class="hidden bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">User Management</h2>
+            <div id="usersList" class="space-y-4">
+                <p class="text-gray-500 text-center py-8">Loading users...</p>
+            </div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div id="analyticsTab" class="hidden bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Platform Analytics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-blue-50 p-6 rounded-lg">
+                    <p class="text-gray-600 text-sm font-semibold mb-2">Total Users</p>
+                    <p class="text-3xl font-bold text-blue-600" id="analyticsUsers">0</p>
+                </div>
+                <div class="bg-green-50 p-6 rounded-lg">
+                    <p class="text-gray-600 text-sm font-semibold mb-2">Total Providers</p>
+                    <p class="text-3xl font-bold text-green-600" id="analyticsProviders">0</p>
+                </div>
+                <div class="bg-purple-50 p-6 rounded-lg">
+                    <p class="text-gray-600 text-sm font-semibold mb-2">Total Jobs</p>
+                    <p class="text-3xl font-bold text-purple-600" id="analyticsJobs">0</p>
+                </div>
+                <div class="bg-orange-50 p-6 rounded-lg">
+                    <p class="text-gray-600 text-sm font-semibold mb-2">Total Quotes</p>
+                    <p class="text-3xl font-bold text-orange-600" id="analyticsQuotes">0</p>
+                </div>
+            </div>
+            <div id="analyticsChart" class="text-center py-12 text-gray-500">
+                Analytics chart coming soon
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function switchAdminTab(tab) {
+    // Hide all tabs
+    document.getElementById('providersTab').classList.add('hidden');
+    document.getElementById('reviewsTab').classList.add('hidden');
+    document.getElementById('jobsTab').classList.add('hidden');
+    document.getElementById('usersTab').classList.add('hidden');
+    document.getElementById('analyticsTab').classList.add('hidden');
+    
+    // Show selected tab
+    document.getElementById(tab + 'Tab').classList.remove('hidden');
+    
+    // Update button styles
+    document.querySelectorAll('[onclick^="switchAdminTab"]').forEach(btn => {
+        btn.classList.remove('border-blue-600', 'text-blue-600');
+        btn.classList.add('border-transparent', 'text-gray-600');
+    });
+    event.target.classList.add('border-blue-600', 'text-blue-600');
+    event.target.classList.remove('border-transparent', 'text-gray-600');
+}
+</script>
